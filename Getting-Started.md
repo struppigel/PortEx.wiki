@@ -1,14 +1,26 @@
 ### Example code:
-
     //load the PE file data
-    PEData data = PELoader.loadPE(new File("test.exe"));
-    
-    //get various data from coff file header
+    PEData data = PELoader.loadPE(new File(args[0]));
+			
+    //get various data from coff file header and print it
     COFFFileHeader coff = data.getCOFFFileHeader();
     MachineType machine = coff.getMachineType();
     Date date = coff.getTimeDate();
-    System.out.println("machine: " + coff.getDescription(machine));
-    System.out.println("date: " + date);
+    int numberOfSections = coff.getNumberOfSections();
+    int optionalHeaderSize = coff.getSizeOfOptionalHeader();
 			
+    System.out.println("machine type: " + COFFFileHeader.getDescription(machine));
+    System.out.println("number of sections: " + numberOfSections);
+    System.out.println("size of optional header: " + optionalHeaderSize);
+    System.out.println("time date stamp: " + date);
+		
+    List<String> characteristics = coff.getCharacteristicsDescriptions();
+    System.out.println("characteristics: ");
+    for(String characteristic : characteristics) {
+        System.out.println("\t* " + characteristic);
+    }
+
+If printing information is the only purpose the same can be achieved by getting the info string:
+		
     //print all available information of the coff file header
     System.out.println(coff.getInfo());
