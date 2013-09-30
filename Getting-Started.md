@@ -28,5 +28,4 @@ If printing information is the only purpose the same can be achieved by getting 
 You can dump certain parts of the PE file. This example shows how to dump the MS DOS load module:
 
     MSDOSLoadModule loadModule = new MSDOSLoadModule(msdosHeader, file);
-    String dump = new String(loadModule.getDump(), "UTF-8");
-    System.out.println(dump);
+    byte[] dump = loadModule.getDump();
