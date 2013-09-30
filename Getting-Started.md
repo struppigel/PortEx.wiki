@@ -24,3 +24,9 @@ If printing information is the only purpose the same can be achieved by getting 
 		
     //print all available information of the coff file header
     System.out.println(coff.getInfo());
+
+You can dump certain parts of the PE file. This example shows how to dump the MS DOS load module:
+
+    MSDOSLoadModule loadModule = new MSDOSLoadModule(msdosHeader, file);
+    String dump = new String(loadModule.getDump(), "UTF-8");
+    System.out.println(dump);
