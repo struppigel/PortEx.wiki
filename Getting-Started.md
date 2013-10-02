@@ -1,4 +1,4 @@
-### Example code:
+### Example codes:
     //load the PE file data
     PEData data = PELoader.loadPE(new File(args[0]));
 			
@@ -29,3 +29,19 @@ You can dump certain parts of the PE file. This example shows how to dump the MS
 
     MSDOSLoadModule loadModule = new MSDOSLoadModule(msdosHeader, file);
     byte[] dump = loadModule.getDump();
+
+The data directory entries can be mapped to the sections they are within. The following example shows how to get the corresponding section name and file offset the data directory entry points to.
+
+    PEData data = PELoader.loadPE(file);
+
+    SectionTable table = data.getSectionTable();
+    List<DataDirEntry> dataDirEntries = data.getOptionalHeader()
+				.getDataDirEntries();
+    for (DataDirEntry entry : dataDirEntries) {
+        System.out.println(entry);
+        System.out.println("calculated file offset: "
+					+ entry.getFileOffset(table));
+        System.out.println("section name: "
+					+ entry.getSectionTableEntry(table).getName());
+        System.out.println();
+    }
