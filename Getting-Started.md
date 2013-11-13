@@ -25,7 +25,7 @@ If printing information is the only purpose the same can be achieved by getting 
     //print all available information of the coff file header
     System.out.println(coff.getInfo());
 
-##Dumping
+###Dumping
 
 You can dump certain parts of the PE file. This example shows how to dump the MS DOS load module:
 
@@ -37,7 +37,7 @@ In the tools package further dumping options are provided, like dumping an overl
    Overlay overlay = new Overlay(file, outFile);
    overlay.dump();
 
-##Miscellaneous
+###Miscellaneous
 
 The data directory entries can be mapped to the sections they are within. The following example shows how to get the corresponding section name and file offset the data directory entry points to.
 
