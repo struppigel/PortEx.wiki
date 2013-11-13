@@ -25,6 +25,17 @@ If printing information is the only purpose the same can be achieved by getting 
     //print all available information of the coff file header
     System.out.println(coff.getInfo());
 
+###Standard Section Information
+
+You are able to get information about standard sections like the import section or the resource section.
+In order to do that use the SectionLoader. The following example shows how to get import information of the PE file:
+
+    PEData data = PELoader.loadPE(file);
+    SectionTable table = data.getSectionTable();
+    SectionLoader loader = new SectionLoader(table, data.getOptionalHeader(), file);
+    ImportSection idata = loader.loadImportSection();
+    System.out.println(idata.getInfo());
+
 ###Dumping
 
 You can dump certain parts of the PE file. This example shows how to dump the MS DOS load module:
