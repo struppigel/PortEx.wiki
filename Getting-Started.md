@@ -28,7 +28,7 @@ If printing information is the only purpose the same can be achieved by getting 
 ###Standard Section Information
 
 You are able to get information about standard sections like the import section or the resource section.
-In order to do that use the SectionLoader. The following example shows how to get import information of the PE file:
+In order to do that use the SectionLoader. The following example shows how to print import information of the PE file:
 
     PEData data = PELoader.loadPE(file);
     SectionTable table = data.getSectionTable();
