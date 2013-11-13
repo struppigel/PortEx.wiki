@@ -34,8 +34,8 @@ You can dump certain parts of the PE file. This example shows how to dump the MS
 
 In the tools package further dumping options are provided, like dumping an overlay:
 
-   Overlay overlay = new Overlay(file, outFile);
-   overlay.dump();
+    Overlay overlay = new Overlay(file, outFile);
+    overlay.dump();
 
 ###Miscellaneous
 
