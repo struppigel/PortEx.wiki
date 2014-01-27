@@ -48,6 +48,21 @@ In the tools package further dumping options are provided, like dumping an overl
     Overlay overlay = new Overlay(file, outFile);
     overlay.dump();
 
+###Signature Scanning
+
+Search for signatures of compilers and packers in a PE file. The epOnly flag denotes if the scanner only searches at the entry point for signatures (which is more fast and robust) or searches the whole file (which might be useful if nothing is found otherwise).
+
+    SignatureScanner scanner = SignatureScanner.getInstance();
+    boolean epOnly = true;
+    String result = scanner.scan(new File("peid.exe"), epOnly);
+    System.out.println(result);
+
+The default implementation uses the userdb.txt database from PEiD. However you can load and use your own database, and change the size of the buffer (chunksize) the scanner uses while reading the PE file:
+
+    List<Signature> signatures = SignatureScanner.loadSignatures(new File("testuserdb.txt"));
+    SignatureScanner scanner = new SignatureScanner(signatures);
+    scanner.setChunkSize(1024);
+
 ###Miscellaneous
 
 The data directory entries can be mapped to the sections they are within. The following example shows how to get the corresponding section name and file offset the data directory entry points to.
