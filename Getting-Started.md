@@ -54,14 +54,32 @@ Search for signatures of compilers and packers in a PE file. The epOnly flag den
 
     SignatureScanner scanner = SignatureScanner.getInstance();
     boolean epOnly = true;
-    String result = scanner.scan(new File("peid.exe"), epOnly);
-    System.out.println(result);
+    File file = new File("peid.exe");
+    List<String> results = scanner.scanAll(file, epOnly);
+    for(String signature : results) {
+        System.out.println(signature);
+    }
 
-The default implementation uses the userdb.txt database from PEiD. However you can load and use your own database, and change the size of the buffer (chunksize) the scanner uses while reading the PE file:
+The default implementation uses the userdb.txt database from PEiD. However you can load and use your own database:
 
     List<Signature> signatures = SignatureScanner.loadSignatures(new File("testuserdb.txt"));
     SignatureScanner scanner = new SignatureScanner(signatures);
-    scanner.setChunkSize(1024);
+
+###Java Wrapper Scanning and dumping of embedded JAR/ZIP/.class files
+
+Jar2ExeScanner enables you to scan for java to exe wrappers in a PE file. You can create a scan report like this:
+
+    Jar2ExeScanner scanner = new Jar2ExeScanner(new File("launch4jexe.exe")); 
+    System.out.println(scanner.createReport());
+
+You are able to dump embedded files found in the PE. The following example shows how to dump an embedded jar or zip file.
+
+    List<Long> addresses = scanner.getZipAddresses();
+    int i = 0;
+    for (Long address : addresses) {
+        i++;
+        scanner.dumpAt(address, new File("dumped" + i + ".jar"));
+    }
 
 ###Miscellaneous
 
