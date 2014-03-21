@@ -81,6 +81,18 @@ You are able to dump embedded files found in the PE. The following example shows
         scanner.dumpAt(address, new File("dumped" + i + ".jar"));
     }
 
+Detailed information on the signatures found during the scan can be retrieved like this.
+
+    Jar2ExeScanner scanner = new Jar2ExeScanner(new File("launch4jexe.exe"));
+    List<MatchedSignature> result = scanner.scan();
+    for(MatchedSignature sig : result) {
+        System.out.println("name: " + sig.name);
+        System.out.println("address: " + sig.address);
+        System.out.println("epOnly: " + sig.epOnly);
+        System.out.println("signature: " + sig.signature);
+        System.out.println();
+    }
+
 ###Miscellaneous
 
 The data directory entries can be mapped to the sections they are within. The following example shows how to get the corresponding section name and file offset the data directory entry points to.
