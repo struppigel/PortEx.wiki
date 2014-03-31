@@ -31,8 +31,7 @@ You are able to get information about standard sections like the import section 
 In order to do that use the SectionLoader. The following example shows how to print import information of the PE file:
 
     PEData data = PELoader.loadPE(file);
-    SectionTable table = data.getSectionTable();
-    SectionLoader loader = new SectionLoader(table, data.getOptionalHeader(), file);
+    SectionLoader loader = new SectionLoader(data);
     ImportSection idata = loader.loadImportSection();
     System.out.println(idata.getInfo());
 
