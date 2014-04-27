@@ -1,0 +1,11 @@
+Print debug section information:
+
+    PEData data = PELoader.loadPE(file);
+    DebugSection debug = loader.loadDebugSection();
+    System.out.println(debug.getInfo());
+
+Or get specific values:
+
+    Long address = debug.get(DebugDirTableKey.ADDR_OF_RAW_DATA);
+    Long size = debug.get(DebugDirTableKey.SIZE_OF_DATA);
+    String type = debug.getTypeDescription();
