@@ -9,3 +9,4 @@ Or get specific values:
     Long address = debug.get(DebugDirTableKey.ADDR_OF_RAW_DATA);
     Long size = debug.get(DebugDirTableKey.SIZE_OF_DATA);
     String type = debug.getTypeDescription();
+    Date stamp = debug.getTimeDateStamp();
