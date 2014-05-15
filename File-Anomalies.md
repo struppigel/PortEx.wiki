@@ -1,20 +1,18 @@
+Note: Anomaly Scanning is still in heavy development!
+
 ### Printing a Report
 
 Scan for file anomalies by using the PEFileAnomaly scanner in the tools package. A simple report can be printed as follows:
 
     File file = new File("filepath");
-    boolean coffScanning = true;
-    boolean optScanning = true;
-    boolean sectionTableScanning = true;
-    AnomalyScanner scanner = PEAnomalyScanner.getInstance(file, coffScanning, optScanning, sectionTableScanning);
+    AnomalyScanner scanner = PEAnomalyScanner.getInstance(file);
     System.out.println(scanner.scanReport());
-
-Use the boolean parameters to check or uncheck scanning of certain headers.
 
 ### Anomaly Types
 
-Anomalies have four different types:
+Anomalies have five different types:
 
+* structural anomaly: unusual location, order, number or size of PE structures, e.g. collapsed, overlapping, moved to overlay
 * wrong values: These are values that violate the PE specification
 * deprecated values: These values or characteristics have ben set, but are deprecated
 * reserved values: These values or characteristics are reserved and should be zero, but where set nevertheless
@@ -24,7 +22,7 @@ These types are reflected in the AnomalyType enum.
 
 You can get a description, the anomaly type and the standard entry the anomaly belongs to like follows:
 
-    PEAnomalyScanner scanner = PEAnomalyScanner.getInstance(file, coffScanning, optScanning, sectionTableScanning);
+    PEAnomalyScanner scanner = PEAnomalyScanner.getInstance(file);
     List<Anomaly> anomalies = scanner.getAnomalies();
     for(Anomaly anomaly: anomalies) {
         System.out.println("Anomaly Type: " + anomaly.getType());
