@@ -11,6 +11,14 @@
 
 ### Access to Import Structures
 
---in progress--
+    ImportSection idata = loader.loadImportSection();
+    List<DirectoryTableEntry> dirTable = idata.getDirectoryTable();
+    for(DirectoryTableEntry tableEntry : dirTable) {
+        Map<DirectoryTableEntryKey, StandardEntry> map = tableEntry.getEntries();
+			
+        for(StandardEntry entry : map.values()) {
+            System.out.println(entry.description + ": " + entry.value);
+        }
+    }
 
    
