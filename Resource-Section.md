@@ -17,7 +17,7 @@ Get all resources in the resource section and print information about them:
         System.out.println(r);
     }
 
-## More Detailed Resource Section Information
+## Access to Structures of the Resource Tree
 
 If you need very detailed information about the structure of the resource section (like RVAs), get the root of the resource tree instead:
 
