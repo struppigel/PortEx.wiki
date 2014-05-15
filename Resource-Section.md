@@ -23,7 +23,7 @@ If you need very detailed information about the structure of the resource sectio
 
     ResourceDirectoryTable table = rsrc.getResourceTable();
 
-This is the first table in the resource section. It provides access to it's header and data directory entries.
+This is the first table in the resource section. It provides access to its header and data directory entries.
 
 ### Resource directory table header
 
