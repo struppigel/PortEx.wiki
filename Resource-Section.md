@@ -1,4 +1,4 @@
-## Loading the resource section
+## Loading the Resource Section
 
 Like other special sections the resource section is loaded via the section loader. The section loader determines the location of the resource section, extracts the neccessary bytes from the file for you and creates the resource section instance.
 
@@ -6,7 +6,7 @@ Like other special sections the resource section is loaded via the section loade
     PEData data = PELoader.loadPE(file);
     ResourceSection rsrc = new SectionLoader(data).loadResourceSection();
 
-## Fetching all resources
+## Fetching all Resources
 
 The resource section instance can return a list of all resources for you. This will also load the raw data of the resources into memory.
 
@@ -17,7 +17,7 @@ Get all resources in the resource section and print information about them:
         System.out.println(r);
     }
 
-## More detailed resource section information
+## More Detailed Resource Section Information
 
 If you need very detailed information about the structure of the resource section (like RVAs), get the root of the resource tree instead:
 
@@ -25,7 +25,7 @@ If you need very detailed information about the structure of the resource sectio
 
 This is the first table in the resource section. It provides access to its header and data directory entries.
 
-### Resource directory table header
+### Resource Directory Table Header
 
 Example how to get some header information. There are two ways. You can get the header map:
 
@@ -36,7 +36,7 @@ Or use the table directly to get the values of a header key:
 
     long majorVersion = table.getHeaderValue(ResourceDirectoryTableKey.MAJOR_VERSION);
 
-### Resource directory table entries
+### Resource Directory Table Entries
 
 Each entry of the resource directory table is either a data entry or a subdirectory entry. The data entry is a leave of the tree and provides access to the raw resource bytes. The subdirectory entry links to another resource directory table with its entries.
 
