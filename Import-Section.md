@@ -9,7 +9,7 @@
 
 --in progress--
 
-### Access to Import Structures
+### Access to Import Section Structures
 
     ImportSection idata = loader.loadImportSection();
     List<DirectoryTableEntry> dirTable = idata.getDirectoryTable();
