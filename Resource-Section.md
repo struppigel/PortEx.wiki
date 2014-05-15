@@ -1,6 +1,6 @@
 ## Loading the resource section
 
-Like other specific section the resource section is loaded via the section loader. The section loader determines the location of the resource section, extracts the neccessary bytes from the file for you and creates the resource section instance.
+Like other special sections the resource section is loaded via the section loader. The section loader determines the location of the resource section, extracts the neccessary bytes from the file for you and creates the resource section instance.
 
     File file = new File("WinRar.exe");
     PEData data = PELoader.loadPE(file);
