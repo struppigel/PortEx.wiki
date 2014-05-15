@@ -8,4 +8,5 @@ Read here to get started with PortEx: [Getting Started](https://github.com/katja
 * [Debug Section](https://github.com/katjahahn/PortEx/wiki/Debug-Section)
 
 ### Other
+* [Signature Scanning](https://github.com/katjahahn/PortEx/wiki/Signature-Scanning)
 * [File Anomalies](https://github.com/katjahahn/PortEx/wiki/File-Anomalies)
