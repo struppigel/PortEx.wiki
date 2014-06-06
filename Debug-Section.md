@@ -1,6 +1,7 @@
 Print debug section information:
 
     PEData data = PELoader.loadPE(file);
+    SectionLoader loader = new SectionLoader(data);
     DebugSection debug = loader.loadDebugSection();
     System.out.println(debug.getInfo());
 
