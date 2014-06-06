@@ -5,7 +5,7 @@ Note: Anomaly Scanning is still in heavy development!
 Scan for file anomalies by using the PEFileAnomaly scanner in the tools package. A simple report can be printed as follows:
 
     File file = new File("filepath");
-    AnomalyScanner scanner = PEAnomalyScanner.getInstance(file);
+    PEAnomalyScanner scanner = PEAnomalyScanner.newInstance(file);
     System.out.println(scanner.scanReport());
 
 ### Anomaly Types
@@ -22,11 +22,11 @@ These types are reflected in the AnomalyType enum.
 
 You can get a description, the anomaly type and the standard entry the anomaly belongs to like follows:
 
-    PEAnomalyScanner scanner = PEAnomalyScanner.getInstance(file);
+    PEAnomalyScanner scanner = PEAnomalyScanner.newInstance(file);
     List<Anomaly> anomalies = scanner.getAnomalies();
     for(Anomaly anomaly: anomalies) {
         System.out.println("Anomaly Type: " + anomaly.getType());
-        System.out.println("Entry with anomaly: " + anomaly.standardEntry());
+        System.out.println("Entry with anomaly: " + anomaly.field());
         System.out.println(anomaly.description());
         System.out.println();
     }
