@@ -29,7 +29,7 @@ This is the first table in the resource section. It provides access to its heade
 
 Example how to get some header information. There are two ways. You can get the header map:
 
-    Map<ResourceDirectoryTableKey, StandardEntry> header = table.getHeader();
+    Map<ResourceDirectoryTableKey, StandardField> header = table.getHeader();
     long majorVersion = header.get(ResourceDirectoryTableKey.MAJOR_VERSION).value;
 
 Or use the table directly to get the values of a header key:
