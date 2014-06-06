@@ -2,7 +2,7 @@
 
 Search for signatures of compilers and packers in a PE file. The epOnly flag denotes if the scanner only searches at the entry point for signatures (which is more fast and robust) or searches the whole file (which might be useful if nothing is found otherwise).
 
-    SignatureScanner scanner = SignatureScanner.getInstance();
+    SignatureScanner scanner = SignatureScanner.newInstance();
     boolean epOnly = true;
     File file = new File("peid.exe");
     List<String> results = scanner.scanAll(file, epOnly);
