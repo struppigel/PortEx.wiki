@@ -30,10 +30,10 @@ for(ImportDLL dll : imports) {
     ImportSection idata = loader.loadImportSection();
     List<DirectoryTableEntry> dirTable = idata.getDirectoryTable();
     for(DirectoryTableEntry tableEntry : dirTable) {
-        Map<DirectoryTableEntryKey, StandardEntry> map = tableEntry.getEntries();
+        Map<DirectoryTableEntryKey, StandardField> map = tableEntry.getEntries();
 			
-        for(StandardEntry entry : map.values()) {
-            System.out.println(entry.description + ": " + entry.value);
+        for(StandardField field : map.values()) {
+            System.out.println(field.description + ": " + field.value);
         }
     }
 
