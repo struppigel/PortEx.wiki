@@ -12,3 +12,4 @@ Read here to get started with PortEx: [Getting Started](https://github.com/katja
 * [Overlay](https://github.com/katjahahn/PortEx/wiki/Overlay)
 * [Signature Scanning](https://github.com/katjahahn/PortEx/wiki/Signature-Scanning)
 * [File Anomalies](https://github.com/katjahahn/PortEx/wiki/File-Anomalies)
+* [PE Visualizer](https://github.com/katjahahn/PortEx/wiki/PE-Visualizer)
