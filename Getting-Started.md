@@ -42,9 +42,9 @@ The data directory entries can be mapped to the sections they are within. The fo
     PEData data = PELoader.loadPE(file);
 
     SectionTable table = data.getSectionTable();
-    List<DataDirEntry> dataDirEntries = data.getOptionalHeader()
+    Map<DataDirectoryKey, DataDirEntry>  dataDirEntries = data.getOptionalHeader()
 				.getDataDirEntries();
-    for (DataDirEntry entry : dataDirEntries) {
+    for (DataDirEntry entry : dataDirEntries.values()) {
         System.out.println(entry);
         System.out.println("calculated file offset: "
 					+ entry.getFileOffset(table));
