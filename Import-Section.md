@@ -28,9 +28,9 @@ for(ImportDLL dll : imports) {
 ### Access to Import Section Structures
 
     ImportSection idata = loader.loadImportSection();
-    List<DirectoryTableEntry> dirTable = idata.getDirectoryTable();
-    for(DirectoryTableEntry tableEntry : dirTable) {
-        Map<DirectoryTableEntryKey, StandardField> map = tableEntry.getEntries();
+    List<DirectoryEntry> dirTable = idata.getDirectoryTable();
+    for(DirectoryEntry tableEntry : dirTable) {
+        Map<DirectoryEntryKey, StandardField> map = tableEntry.getEntries();
 			
         for(StandardField field : map.values()) {
             System.out.println(field.description + ": " + field.value);
