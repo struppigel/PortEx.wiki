@@ -7,7 +7,7 @@ Print debug section information:
 
 Or get specific values:
 
-    Long address = debug.get(DebugDirTableKey.ADDR_OF_RAW_DATA);
-    Long size = debug.get(DebugDirTableKey.SIZE_OF_DATA);
+    Long address = debug.get(DebugDirectoryKey.ADDR_OF_RAW_DATA);
+    Long size = debug.get(DebugDirectoryKey.SIZE_OF_DATA);
     String type = debug.getTypeDescription();
     Date stamp = debug.getTimeDateStamp();
