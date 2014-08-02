@@ -26,3 +26,5 @@ If you want one square pixel to represent an exact number of bytes, you can do t
 You can create an image of the local entropies:
 
     BufferedImage entropyImage = visualizer.createEntropyImage();
+
+![visualizer entropy example](https://pbs.twimg.com/media/BsRiQEtIIAETNRx.png)
