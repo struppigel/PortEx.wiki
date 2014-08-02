@@ -1,3 +1,20 @@
+### Report Creation
+
+The tools package of PortEx has a ReportCreator, which prints all available file information with a nice formatting, or returns a report string for the information of your interest.
+
+```
+// load the PE file data
+PEData data = PELoader.loadPE(new File("myfile"));
+        
+//Print report
+ReportCreator reporter = new ReportCreator(data);
+reporter.printReport();
+        
+//Get report parts
+String anomalyReport = reporter.anomalyReport();
+String importsReport = reporter.importsReport();
+```
+
 ### Header Information
     //load the PE file data
     PEData data = PELoader.loadPE(new File(args[0]));
