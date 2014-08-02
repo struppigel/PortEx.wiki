@@ -1,9 +1,14 @@
 ### Print Information
 
+
     PEData data = PELoader.loadPE(file);
+    ReportCreator reporter = new ReportCreator(data);
+    System.out.println(reporter.importsReport());
+
+### Loading the Import Section
+
     SectionLoader loader = new SectionLoader(data);
     ImportSection idata = loader.loadImportSection();
-    System.out.println(idata.getInfo());
 
 ### List of Imports
 
