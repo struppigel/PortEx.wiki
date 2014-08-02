@@ -8,7 +8,7 @@ Scan for file anomalies by using the PEFileAnomaly scanner in the tools package.
     PEAnomalyScanner scanner = PEAnomalyScanner.newInstance(file);
     System.out.println(scanner.scanReport());
 
-### Anomaly Types
+### Anomaly Types and Subtypes
 
 Anomalies have five different types:
 
