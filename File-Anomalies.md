@@ -20,12 +20,15 @@ Anomalies have five different types:
 
 These types are reflected in the AnomalyType enum.
 
-You can get a description, the anomaly type and the standard entry the anomaly belongs to like follows:
+Furthermore, anomalies have subtypes, to differentiate them from each other. You find the list of the currently detected anomalies here: https://github.com/katjahahn/PortEx/blob/master/src/main/java/com/github/katjahahn/tools/anomalies/AnomalySubType.java
+
+You can get a description, anomaly type, subtype, and the standard entry the anomaly belongs to as follows:
 ```
 scanner = PEAnomalyScanner.newInstance(file);
 List<Anomaly> anomalies = scanner.getAnomalies();
 for(Anomaly anomaly: anomalies) {
-      System.out.println("Anomaly Type: " + anomaly.getType());
+      System.out.println("Type: " + anomaly.getType());
+      System.out.println("Subtype: " + anomaly.subtype());
       System.out.println("Field or structure with anomaly: " + anomaly.key());
       System.out.println(anomaly.description());
       System.out.println();
