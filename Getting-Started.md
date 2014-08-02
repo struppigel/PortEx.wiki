@@ -38,31 +38,3 @@ String importsReport = reporter.importsReport();
     }
 
 If printing information is the only purpose the same can be achieved using the report creator.
-
-###Standard Section Information
-
-You are able to get information about standard sections like the import section or the resource section.
-In order to do that use the SectionLoader. The following example shows how to print import information of the PE file:
-
-    PEData data = PELoader.loadPE(file);
-    SectionLoader loader = new SectionLoader(data);
-    ImportSection idata = loader.loadImportSection();
-    System.out.println(idata.getInfo());
-
-###Miscellaneous
-
-The data directory entries can be mapped to the sections they are within. The following example shows how to get the corresponding section name and file offset the data directory entry points to.
-
-    PEData data = PELoader.loadPE(file);
-
-    SectionTable table = data.getSectionTable();
-    Map<DataDirectoryKey, DataDirEntry>  dataDirEntries = data.getOptionalHeader()
-				.getDataDirEntries();
-    for (DataDirEntry entry : dataDirEntries.values()) {
-        System.out.println(entry);
-        System.out.println("calculated file offset: "
-					+ entry.getFileOffset(table));
-        System.out.println("section name: "
-					+ entry.getSectionTableEntry(table).getName());
-        System.out.println();
-    }
