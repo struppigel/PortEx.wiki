@@ -34,7 +34,7 @@ Example how to get some header information. There are two ways. You can get the 
 
 Or use the table directly to get the values of a header key:
 
-    long majorVersion = table.getHeaderValue(ResourceDirectoryTableKey.MAJOR_VERSION);
+    long majorVersion = table.getHeaderValue(ResourceDirectoryKey.MAJOR_VERSION);
 
 ### Resource Directory Table Entries
 
