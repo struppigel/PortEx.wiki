@@ -1,4 +1,4 @@
-## PE Structure Image
+### PE Structure Image
 
 You can get a quick overview for the structure of a PE file by using the PE Visualizer tool. The tool creates a buffered image that shows your PE file.
 
@@ -12,7 +12,7 @@ The following example creates a BufferedImage and writes it to disk:
     BufferedImage image = visualizer.createImage();
     ImageIO.write(image, "png", new File("image.png"));
 
-## Change the Appearance
+### Change the Appearance
 
 Use parameters to change the look of your image:
 
@@ -27,7 +27,7 @@ If you want one square pixel to represent an exact number of bytes, you can do t
 
     visualizer.setBytesPerPixel(10);
 
-## Local Entropy Image
+### Local Entropy Image
 
 You can create an image of the local entropies:
 
