@@ -37,10 +37,7 @@ String importsReport = reporter.importsReport();
         System.out.println("\t* " + characteristic);
     }
 
-If printing information is the only purpose the same can be achieved by getting the info string:
-		
-    //print all available information of the coff file header
-    System.out.println(coff.getInfo());
+If printing information is the only purpose the same can be achieved using the report creator.
 
 ###Standard Section Information
 
