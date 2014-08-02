@@ -21,12 +21,13 @@ Anomalies have five different types:
 These types are reflected in the AnomalyType enum.
 
 You can get a description, the anomaly type and the standard entry the anomaly belongs to like follows:
-
-    PEAnomalyScanner scanner = PEAnomalyScanner.newInstance(file);
-    List<Anomaly> anomalies = scanner.getAnomalies();
-    for(Anomaly anomaly: anomalies) {
-        System.out.println("Anomaly Type: " + anomaly.getType());
-        System.out.println("Entry with anomaly: " + anomaly.field());
-        System.out.println(anomaly.description());
-        System.out.println();
-    }
+```
+scanner = PEAnomalyScanner.newInstance(file);
+List<Anomaly> anomalies = scanner.getAnomalies();
+for(Anomaly anomaly: anomalies) {
+      System.out.println("Anomaly Type: " + anomaly.getType());
+      System.out.println("Field or structure with anomaly: " + anomaly.key());
+      System.out.println(anomaly.description());
+      System.out.println();
+}
+```
