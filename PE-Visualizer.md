@@ -22,3 +22,7 @@ Use parameters to change the look of your image:
 If you want one square pixel to represent an exact number of bytes, you can do this. With the following option one square pixel would represent exactly 10 bytes. The height of the image is changed accordingly.
 
     visualizer.setBytesPerPixel(10);
+
+You can create an image of the local entropies:
+
+    BufferedImage entropyImage = visualizer.createEntropyImage();
