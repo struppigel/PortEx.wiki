@@ -44,7 +44,7 @@ Each entry of the resource directory table is either a data entry or a subdirect
 Fetching all directory table entries:
     
     // get a list of all entries, regardless which subtype
-    List<ResourceDirectoryEntry> entries = tree.getTableEntries();
+    List<ResourceDirectoryEntry> entries = tree.getEntries();
     // get a list of all data entries
     List<DataEntry> dataEntries = tree.getDataEntries();
     // get a list of all subdirectory entries
