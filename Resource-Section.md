@@ -2,7 +2,7 @@
 
 Like other special sections the resource section is loaded via the section loader. The section loader determines the location of the resource section, extracts the neccessary bytes from the file for you and creates the resource section instance.
 
-    File file = new File("WinRar.exe");
+    File file = new File("sample.exe");
     PEData data = PELoader.loadPE(file);
     ResourceSection rsrc = new SectionLoader(data).loadResourceSection();
 
@@ -21,30 +21,31 @@ Get all resources in the resource section and print information about them:
 
 If you need very detailed information about the structure of the resource section (like RVAs), get the root of the resource tree instead:
 
-    ResourceDirectoryTable table = rsrc.getResourceTable();
+    ResourceDirectory tree = rsrc.getResourceTree();
 
 This is the first table in the resource section. It provides access to its header and data directory entries.
 
-### Resource Directory Table Header
+### Resource Directory Header
 
 Example how to get some header information. There are two ways. You can get the header map:
 
-    Map<ResourceDirectoryTableKey, StandardField> header = table.getHeader();
-    long majorVersion = header.get(ResourceDirectoryTableKey.MAJOR_VERSION).value;
+    Map<ResourceDirectoryKey, StandardField> header = tree
+                .getHeader();
+    long majorVersion = header.get(ResourceDirectoryKey.MAJOR_VERSION).value;
 
 Or use the table directly to get the values of a header key:
 
-    long majorVersion = table.getHeaderValue(ResourceDirectoryKey.MAJOR_VERSION);
+    long majorVersion = tree.getHeaderValue(ResourceDirectoryKey.MAJOR_VERSION);
 
-### Resource Directory Table Entries
+### Resource Directory Entries
 
 Each entry of the resource directory table is either a data entry or a subdirectory entry. The data entry is a leave of the tree and provides access to the raw resource bytes. The subdirectory entry links to another resource directory table with its entries.
 
 Fetching all directory table entries:
     
-    //get a list of all entries, regardless which subtype
-    List<ResourceDirectoryEntry> entries =  table.getTableEntries();
-    //get a list of all data entries
-    List<DataEntry> dataEntries = table.getDataEntries();
-    //get a list of all subdirectory entries
-    List<SubDirEntry> subdirEntries = table.getSubDirEntries();
+    // get a list of all entries, regardless which subtype
+    List<ResourceDirectoryEntry> entries = tree.getTableEntries();
+    // get a list of all data entries
+    List<DataEntry> dataEntries = tree.getDataEntries();
+    // get a list of all subdirectory entries
+    List<SubDirEntry> subdirEntries = tree.getSubDirEntries();
