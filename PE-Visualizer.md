@@ -7,30 +7,33 @@ You can get a quick overview for the structure of a PE file by using the PE Visu
 The following example creates a BufferedImage and writes it to disk:
 
     File file = new File("WinRar.exe");
-    PEData data = PELoader.loadPE(file);
-    Visualizer visualizer = new Visualizer(data);
-    BufferedImage image = visualizer.createImage();
+    Visualizer visualizer = new VisualizerBuilder().build();
+    BufferedImage image = visualizer.createImage(file);
     ImageIO.write(image, "png", new File("image.png"));
 
 ### Change the Appearance
 
-Use parameters to change the look of your image:
+Use the visualizer builder to change the look of your image:
 
-    visualizer.setPixelated(true);
-    visualizer.setHeight(800);
-    visualizer.setFileWidth(600);
-    visualizer.setLegendWidth(300);
-    visualizer.setPixelSize(10);
-    visualizer.setAdditionalGap(3);
+    visualizer = new VisualizerBuilder()
+            .setPixelated(true)
+            .setHeight(800)
+            .setFileWidth(600)
+            .setLegendWidth(300)
+            .setPixelSize(10)
+            .setAdditionalGap(3)
+            .setBytesPerPixel(10, file.length())
+            .setColor(ColorableItemKey.SECTION_TABLE, Color.BLUE)
+            .build();
 
 If you want one square pixel to represent an exact number of bytes, you can do this. With the following option one square pixel would represent exactly 10 bytes. The height of the image is changed accordingly.
 
-    visualizer.setBytesPerPixel(10);
+    new VisualizerBuilder().setBytesPerPixel(10, file.length()).build();
 
 ### Local Entropy Image
 
 You can create an image of the local entropies:
 
-    BufferedImage entropyImage = visualizer.createEntropyImage();
+    BufferedImage entropyImage = visualizer.createEntropyImage(file);
 
 ![visualizer entropy example](https://pbs.twimg.com/media/BsRiQEtIIAETNRx.png)
