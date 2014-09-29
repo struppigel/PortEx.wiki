@@ -1,9 +1,10 @@
 Show export section information:
 
-    File file = new File("src/main/resources/testfiles/DLL2.dll");
-    PEData data = PELoader.loadPE(file);
-    System.out.println(new ReportCreator(data).exportsReport());
+    File file = new File("sample.exe");
+    String report = ReportCreator.newInstance(file).exportsReport();
+    System.out.println(report);
 
 Loading the export section:
 
+    PEData data = PELoader.loadPE(file);
     ExportSection edata = new SectionLoader(data).loadExportSection();
