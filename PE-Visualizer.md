@@ -4,12 +4,11 @@ You can get a quick overview for the structure of a PE file by using the PE Visu
 
 ![visualizer example](https://pbs.twimg.com/media/BpItIl_IYAA41iE.jpg)
 
-The following example creates a BufferedImage and writes it to disk:
+The following example writes an image of the PE file's structure to disk:
 
-    File file = new File("WinRar.exe");
-    Visualizer visualizer = new VisualizerBuilder().build();
-    BufferedImage image = visualizer.createImage(file);
-    ImageIO.write(image, "png", new File("image.png"));
+   File peFile = new File("WinRar.exe");
+   Visualizer visualizer = new VisualizerBuilder().build();
+   visualizer.writeImage(peFile, new File("image.png"));;
 
 ### Change the Appearance
 
@@ -32,8 +31,10 @@ If you want one square pixel to represent an exact number of bytes, you can do t
 
 ### Local Entropy Image
 
-You can create an image of the local entropies:
+You can create an image of the local entropies and append it to the structure image:
 
-    BufferedImage entropyImage = visualizer.createEntropyImage(file);
+     BufferedImage leftImage = visualizer.createEntropyImage(peFile);
+     BufferedImage rightImage = visualizer.createImage(peFile);
+     BufferedImage appendedImage = ImageUtil.appendImages(leftImage, rightImage);
 
 ![visualizer entropy example](https://pbs.twimg.com/media/BsRiQEtIIAETNRx.png)
