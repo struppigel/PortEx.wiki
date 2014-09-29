@@ -33,12 +33,12 @@ You are able to dump embedded files found in the PE. The following example shows
 
 Detailed information on the signatures found during the scan can be retrieved like this.
 
-    Jar2ExeScanner scanner = new Jar2ExeScanner(new File("launch4jexe.exe"));
-    List<MatchedSignature> result = scanner.scan();
-    for(MatchedSignature sig : result) {
-        System.out.println("name: " + sig.name);
-        System.out.println("address: " + sig.address);
-        System.out.println("epOnly: " + sig.epOnly);
-        System.out.println("signature: " + sig.signature);
+    j2eScanner = new Jar2ExeScanner(new File("launch4jexe.exe"));
+    List<MatchedSignature> result = j2eScanner.scan();
+    for (MatchedSignature sig : result) {
+        System.out.println("name: " + sig.getName());
+        System.out.println("address: " + sig.getAddress());
+        System.out.println("epOnly: " + sig.isEpOnly());
+        System.out.println("signature: " + sig.getSignature());
         System.out.println();
     }
