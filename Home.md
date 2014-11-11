@@ -14,3 +14,4 @@ Read here to get started with PortEx: [Getting Started](https://github.com/katja
 * [Signature Scanning](https://github.com/katjahahn/PortEx/wiki/Signature-Scanning)
 * [File Anomalies](https://github.com/katjahahn/PortEx/wiki/File-Anomalies)
 * [PE Visualizer](https://github.com/katjahahn/PortEx/wiki/PE-Visualizer)
+* [File Scoring](https://github.com/katjahahn/PortEx/wiki/File-Scoring)
