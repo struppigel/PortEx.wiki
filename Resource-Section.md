@@ -31,7 +31,7 @@ Example how to get some header information. There are two ways. You can get the 
 
     Map<ResourceDirectoryKey, StandardField> header = tree
                 .getHeader();
-    long majorVersion = header.get(ResourceDirectoryKey.MAJOR_VERSION).value;
+    long majorVersion = header.get(ResourceDirectoryKey.MAJOR_VERSION).getValue();
 
 Or use the table directly to get the values of a header key:
 
