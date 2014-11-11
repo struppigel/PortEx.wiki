@@ -18,13 +18,13 @@ List<ImportDLL> imports = idata.getImports();
 for(ImportDLL dll : imports) {
 	System.out.println("Imports from " + dll.getName());
 	for(NameImport nameImport : dll.getNameImports()) {
-		System.out.print("Name: " + nameImport.name);
-		System.out.print(" Hint: " + nameImport.hint);
-		System.out.println(" RVA: " + nameImport.rva);
+		System.out.print("Name: " + nameImport.getName());
+		System.out.print(" Hint: " + nameImport.getHint());
+		System.out.println(" RVA: " + nameImport.getRVA());
 	}
 			
 	for(OrdinalImport ordImport : dll.getOrdinalImports()) {
-		System.out.println("Ordinal: " + ordImport.ordinal);
+		System.out.println("Ordinal: " + ordImport.getOrdinal());
 	}
 	System.out.println();
 }
@@ -38,7 +38,7 @@ for(ImportDLL dll : imports) {
         Map<DirectoryEntryKey, StandardField> map = tableEntry.getEntries();
 			
         for(StandardField field : map.values()) {
-            System.out.println(field.description + ": " + field.value);
+            System.out.println(field.getDescription() + ": " + field.getValue());
         }
     }
 
