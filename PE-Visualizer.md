@@ -2,14 +2,14 @@
 
 You can get a quick overview for the structure of a PE file by using the PE Visualizer tool. The tool creates a buffered image that shows your PE file.
 
-![visualizer example](https://pbs.twimg.com/media/BpItIl_IYAA41iE.jpg)
+![visualizer example](http://i.imgur.com/TRgo2NA.png)
 
 The following example writes an image of the PE file's structure to disk:
-
-   File peFile = new File("WinRar.exe");
-   Visualizer visualizer = new VisualizerBuilder().build();
-   visualizer.writeImage(peFile, new File("image.png"));;
-
+```
+File peFile = new File("samplefile.exe");
+Visualizer visualizer = new VisualizerBuilder().build();
+visualizer.writeImage(peFile, new File("image.png"));;
+```
 ### Change the Appearance
 
 Use the visualizer builder to change the look of your image:
