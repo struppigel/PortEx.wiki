@@ -8,7 +8,7 @@ Like other special sections the resource section is loaded via the section loade
 
 ## Fetching all Resources
 
-The resource section instance can return a list of all resources for you. This will also load the raw data of the resources into memory.
+The resource section instance can return a list of all resources for you.
 
 Get all resources in the resource section and print information about them:
 
@@ -16,6 +16,25 @@ Get all resources in the resource section and print information about them:
     for (Resource r : resources) {
         System.out.println(r);
     }
+
+This will not load the raw data of the resources into memory, because resources might be too big for that.
+If you want access to the raw data, use the location information in every resource. The following example will print the raw resource data as raw string or hex string.
+
+```
+Resource resource = resources.get(0);
+Location loc = resource.resourceBytes();
+long offset = loc.from();
+// this example only works for small resources
+assert loc.size() == (int) loc.size();
+int size = (int) loc.size();
+try (RandomAccessFile raf = new RandomAccessFile(file, "r")) {
+    byte[] bytes = IOUtil.loadBytes(offset, size, raf);
+    // print as hex string
+    System.out.println(ByteArrayUtil.byteToHex(bytes));
+    // print as string (e.g. for ASCII resources)
+    System.out.println(new String(bytes));
+}
+```
 
 ## Access to Structures of the Resource Tree
 
