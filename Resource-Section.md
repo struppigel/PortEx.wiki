@@ -37,13 +37,17 @@ try (RandomAccessFile raf = new RandomAccessFile(file, "r")) {
 ```
 
 ## Extraction of ICO files from resources
+
+PortEx can extract icons from the resource section and save them as ICO files.
+The following code will extract all icon resources that can be found in the file.
+
 ```
 List<GroupIconResource> grpIcoResources = IconParser.extractGroupIcons(file);
 int nr = 0;
 for(GroupIconResource grpIconResource : grpIcoResources) { 
     nr++;
     IcoFile icoFile = grpIconResource.toIcoFile();
-    File dest = new File("/home/katja/ico/icon" + nr + ".ico");
+    File dest = new File("icon" + nr + ".ico");
     icoFile.saveTo(dest);
     System.out.println("ico file " + dest.getName() + " written");
 }
