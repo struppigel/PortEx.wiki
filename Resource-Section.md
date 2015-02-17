@@ -36,6 +36,19 @@ try (RandomAccessFile raf = new RandomAccessFile(file, "r")) {
 }
 ```
 
+## Extraction of ICO files from resources
+```
+List<GroupIconResource> grpIcoResources = IconParser.extractGroupIcons(file);
+int nr = 0;
+for(GroupIconResource grpIconResource : grpIcoResources) { 
+    nr++;
+    IcoFile icoFile = grpIconResource.toIcoFile();
+    File dest = new File("/home/katja/ico/icon" + nr + ".ico");
+    icoFile.saveTo(dest);
+    System.out.println("ico file " + dest.getName() + " written");
+}
+```
+
 ## Access to Structures of the Resource Tree
 
 If you need very detailed information about the structure of the resource section (like RVAs), get the root of the resource tree instead:
