@@ -22,7 +22,7 @@ If you want access to the raw data, use the location information in every resour
 
 ```
 Resource resource = resources.get(0);
-Location loc = resource.resourceBytes();
+Location loc = resource.rawBytesLocation();
 long offset = loc.from();
 // this example only works for small resources
 assert loc.size() == (int) loc.size();
