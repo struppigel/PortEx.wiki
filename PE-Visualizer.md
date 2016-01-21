@@ -38,3 +38,12 @@ You can create an image of the local entropies and append it to the structure im
      BufferedImage appendedImage = ImageUtil.appendImages(leftImage, rightImage);
 
 ![visualizer entropy example](https://pbs.twimg.com/media/BsRiQEtIIAETNRx.png)
+
+### Byteplot Image
+
+This code will create a Byteplot with a legend on the right.
+
+    BufferedImage bytePlot = visualizer.createBytePlot(peFile);
+    BufferedImage legendImage = visualizer.createLegendImage(true, false, false);
+    BufferedImage appendedImage = ImageUtil.appendImages(bytePlot, legendImage);
+    ImageIO.write(appendedImage, "png", new File("outfile.png"))
