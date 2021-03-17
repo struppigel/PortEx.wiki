@@ -1,4 +1,4 @@
-###Signature Scanning
+### Signature Scanning
 
 Search for signatures of compilers and packers in a PE file. The epOnly flag denotes if the scanner only searches at the entry point for signatures (which is more fast and robust) or searches the whole file (which might be useful if nothing is found otherwise).
 
@@ -15,7 +15,7 @@ The default implementation uses the userdb.txt database from PEiD. However you c
     List<Signature> signatures = SignatureScanner.loadSignatures(new File("testuserdb.txt"));
     SignatureScanner scanner = new SignatureScanner(signatures);
 
-###Java Wrapper Scanning and dumping of embedded JAR/ZIP/.class files
+### Java Wrapper Scanning and dumping of embedded JAR/ZIP/.class files
 
 Jar2ExeScanner enables you to scan for java to exe wrappers in a PE file. You can create a scan report like this:
 
