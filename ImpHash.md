@@ -1,5 +1,5 @@
 The import hash will be available in release 3.0.0 of PortEx.
-It provides the same hashes as the pefile implementation which seems to be the common implementation.
+It provides the same hashes as the pefile implementation which seems to be the commonly used algorithm, e.g., on Virustotal.
 
 ```
 import package com.github.katjahahn.tools;
