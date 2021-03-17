@@ -2,7 +2,7 @@ Welcome to the PortEx wiki!
 
 Read here to get started with PortEx and retrieve header information: [Getting Started](https://github.com/katjahahn/PortEx/wiki/Getting-Started)
 
-### Section information
+### Special Section / Data Directory structures information
 * [Resource Section](https://github.com/katjahahn/PortEx/wiki/Resource-Section)
 * [Import Section](https://github.com/katjahahn/PortEx/wiki/Import-Section)
 * [Export Section](https://github.com/katjahahn/PortEx/wiki/Export-Section)
