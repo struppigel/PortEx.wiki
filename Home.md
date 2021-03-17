@@ -9,6 +9,7 @@ Read here to get started with PortEx: [Getting Started](https://github.com/katja
 * [Debug Section](https://github.com/katjahahn/PortEx/wiki/Debug-Section)
 
 ### Other
+* [ImpHash](https://github.com/katjahahn/PortEx/wiki/ImpHash)
 * [Overlay](https://github.com/katjahahn/PortEx/wiki/Overlay)
 * [Entropy](https://github.com/katjahahn/PortEx/wiki/Entropy)
 * [Signature Scanning](https://github.com/katjahahn/PortEx/wiki/Signature-Scanning)
