@@ -1,9 +1,13 @@
-The imphash is part of the tools package.
+The import hash will be available in release 3.0.0 of PortEx.
+It provides the same hashes as the pefile implementation which seems to be the common implementation.
 
 ```
 import package com.github.katjahahn.tools;
 
 File file = new File("WinRar.exe");
-String imphash = ImpHash.createString(file);
-System.out.println(imphash);
+// Get hash as byte array
+byte[] imphashArray = ImpHash.calculate(file);
+// Get hash as hex string
+String imphashStr = ImpHash.createString(file);
+System.out.println(imphashStr);
 ```
