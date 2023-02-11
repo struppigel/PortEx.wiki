@@ -35,6 +35,6 @@ System.out.println("Chi2 for file " + fileChi);
 int nrOfSections = data.getCOFFFileHeader().getNumberOfSections();
 for(int i = 1; i < nrOfSections; i++) {
     double sectionChi2 = chi2.forSection(i);
-    System.out.println("Entropy for Section " + i + ": " + sectionEntropy);
+    System.out.println("Section " + i + " has chi2: " + sectionChi2);
 }
 ```
