@@ -10,3 +10,13 @@ for(VersionInfo i : info) {
     }
 }
 ```
+
+Alternative way via the PEData object. This assumes there is only one version info resource and is potentially more convenient to use for some cases.
+
+```
+PEData data = PELoader.loadPE(file);
+Optional<VersionInfo> versionInfoOpt = data.loadVersionInfo();
+if(versionInfoOpt.isPresent()) {
+    Map<String, String> strings = versionInfoOpt.get().getVersionStrings();
+}
+```
