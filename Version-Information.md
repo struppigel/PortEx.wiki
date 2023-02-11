@@ -11,7 +11,7 @@ for(VersionInfo i : info) {
 }
 ```
 
-Alternative way via the PEData object. This assumes there is only one version info resource and is potentially more convenient to use for some cases.
+Alternative way via the PEData object. This assumes there is only one version info resource (if not it uses the first one it finds) and is potentially more convenient to use for some cases.
 
 ```
 PEData data = PELoader.loadPE(file);
