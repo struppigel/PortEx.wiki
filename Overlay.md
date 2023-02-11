@@ -28,7 +28,7 @@ Or dump it directly to a specified output file:
     File outFile = new File("dump.out");
     overlay.dumpTo(outFile);
 
-### Scan Overlay for signatures
+### Scan Overlay for Signatures
 
     List<Signature> overlaySigs = SignatureScanner.loadOverlaySigs();
     List<String> sigresults = new SignatureScanner(overlaySigs).scanAtToString(file, overlayOffset);
