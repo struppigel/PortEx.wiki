@@ -4,11 +4,6 @@ Show export section information:
     String report = ReportCreator.newInstance(file).exportsReport();
     System.out.println(report);
 
-Loading the export section:
-
-    PEData data = PELoader.loadPE(file);
-    ExportSection edata = new SectionLoader(data).loadExportSection();
-
 Get a list of all exports:
 
     PEData pedata = PELoader.loadPE(file);
