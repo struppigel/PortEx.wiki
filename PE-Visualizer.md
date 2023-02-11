@@ -15,15 +15,15 @@ visualizer.writeImage(peFile, new File("image.png"));;
 Use the visualizer builder to change the look of your image:
 
     visualizer = new VisualizerBuilder()
-            .setPixelated(true)
-            .setHeight(800)
-            .setFileWidth(600)
-            .setLegendWidth(300)
-            .setPixelSize(10)
-            .setAdditionalGap(3)
-            .setBytesPerPixel(10, file.length())
-            .setColor(ColorableItemKey.SECTION_TABLE, Color.BLUE)
-            .build();
+                .setPixelated(true)
+                .setHeight(800)
+                .setFileWidth(600)
+                .setLegendWidth(300)
+                .setPixelSize(10)
+                .setAdditionalGap(3)
+                .setBytesPerPixel(10, peFile.length())
+                .setColor(ColorableItem.SECTION_TABLE, Color.BLUE)
+                .build();
 
 If you want one square pixel to represent an exact number of bytes, you can do this. With the following option one square pixel would represent exactly 10 bytes. The height of the image is changed accordingly.
 
@@ -33,9 +33,10 @@ If you want one square pixel to represent an exact number of bytes, you can do t
 
 You can create an image of the local entropies and append it to the structure image:
 
-     BufferedImage leftImage = visualizer.createEntropyImage(peFile);
-     BufferedImage rightImage = visualizer.createImage(peFile);
-     BufferedImage appendedImage = ImageUtil.appendImages(leftImage, rightImage);
+    BufferedImage leftImage = visualizer.createEntropyImage(peFile);
+    BufferedImage rightImage = visualizer.createImage(peFile);
+    BufferedImage appendedImage = ImageUtil.appendImages(leftImage,
+                rightImage);
 
 ![visualizer entropy example](https://pbs.twimg.com/media/BsRiQEtIIAETNRx.png)
 
@@ -45,5 +46,5 @@ This code will create a Byteplot with a legend on the right.
 
     BufferedImage bytePlot = visualizer.createBytePlot(peFile);
     BufferedImage legendImage = visualizer.createLegendImage(true, false, false);
-    BufferedImage appendedImage = ImageUtil.appendImages(bytePlot, legendImage);
-    ImageIO.write(appendedImage, "png", new File("outfile.png"))
+    BufferedImage appendedImage2 = ImageUtil.appendImages(bytePlot, legendImage);
+    ImageIO.write(appendedImage2, "png", new File("outfile.png"));
