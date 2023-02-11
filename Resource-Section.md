@@ -59,6 +59,17 @@ for(GroupIconResource grpIconResource : grpIcoResources) {
 }
 ```
 
+Since 4.0.0 a list of icons can also be obtain using the PEData instance.
+The IcoFile can return the icon as byte array or InputStream.
+
+```
+List<IcoFile> icons = data.loadIcons();
+for(IcoFile i : icons) {
+    byte[] iconBytes = i.getBytes();
+    InputStream iconStream = i.getInputStream();
+}
+```
+
 ## Access to Structures of the Resource Tree
 
 If you need very detailed information about the structure of the resource section (like RVAs), get the root of the resource tree instead:
