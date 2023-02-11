@@ -32,17 +32,17 @@ Iterating import DLLs, obtaining name and ordinal imports, and printing informat
 
 ```
 for(ImportDLL dll : imports) {
-	System.out.println("Imports from " + dll.getName());
-	for(NameImport nameImport : dll.getNameImports()) {
-		System.out.print("Name: " + nameImport.getName());
-		System.out.print(" Hint: " + nameImport.getHint());
-		System.out.println(" RVA: " + nameImport.getRVA());
-	}
+    System.out.println("Imports from " + dll.getName());
+    for(NameImport nameImport : dll.getNameImports()) {
+        System.out.print("Name: " + nameImport.getName());
+        System.out.print(" Hint: " + nameImport.getHint());
+        System.out.println(" RVA: " + nameImport.getRVA());
+    }
 			
-	for(OrdinalImport ordImport : dll.getOrdinalImports()) {
-		System.out.println("Ordinal: " + ordImport.getOrdinal());
-	}
-	System.out.println();
+    for(OrdinalImport ordImport : dll.getOrdinalImports()) {
+        System.out.println("Ordinal: " + ordImport.getOrdinal());
+    }
+    System.out.println();
 }
 ```
 
