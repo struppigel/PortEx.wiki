@@ -22,6 +22,8 @@ ShannonEntropy entropy = ShannonEntropy.newInstance(new File("myfile.exe"));
 System.out.println(entropy.forFile());
 ```
 
+## Chi Squared
+
 Chi Squared works similarly
 
 ```
