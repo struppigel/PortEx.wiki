@@ -17,6 +17,13 @@ Get all resources in the resource section and print information about them:
         System.out.println(r);
     }
 
+An alternative way of loading all resources is by using the PEData instance (since 4.0.0). This way you do not have to load the resource section manually.
+
+```
+List<Resource> resources = data.loadResources();
+
+```
+
 This will not load the raw data of the resources into memory, because resources might be too big for that.
 If you want access to the raw data, use the location information in every resource. The following example will print the raw resource data as raw string or hex string.
 
@@ -24,7 +31,6 @@ If you want access to the raw data, use the location information in every resour
 Resource resource = resources.get(0);
 Location loc = resource.rawBytesLocation();
 long offset = loc.from();
-// this example only works for small resources
 assert loc.size() == (int) loc.size();
 int size = (int) loc.size();
 try (RandomAccessFile raf = new RandomAccessFile(file, "r")) {
