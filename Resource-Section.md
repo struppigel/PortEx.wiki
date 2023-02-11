@@ -59,7 +59,7 @@ for(GroupIconResource grpIconResource : grpIcoResources) {
 }
 ```
 
-Since 4.0.0 a list of icons can also be obtain using the PEData instance.
+Since 4.0.0 a list of icons can also be obtained using the PEData instance.
 The IcoFile can return the icon as byte array or InputStream.
 
 ```
