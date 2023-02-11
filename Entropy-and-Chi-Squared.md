@@ -21,3 +21,18 @@ The entropy of the whole file can be calculated and printed as follows:
 ShannonEntropy entropy = ShannonEntropy.newInstance(new File("myfile.exe"));
 System.out.println(entropy.forFile());
 ```
+
+Chi Squared works similarly
+
+```
+PEData data = PELoader.loadPE(new File("myfile.exe"));
+ChiSquared chi2 = new ChiSquared(data);
+double fileChi = chi2.forFile();
+System.out.println("Chi2 for file " + fileChi);
+
+int nrOfSections = data.getCOFFFileHeader().getNumberOfSections();
+for(int i = 1; i < nrOfSections; i++) {
+    double sectionChi2 = chi2.forSection(i);
+    System.out.println("Entropy for Section " + i + ": " + sectionEntropy);
+}
+```
